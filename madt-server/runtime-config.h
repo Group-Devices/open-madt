@@ -90,6 +90,7 @@ namespace Secretary::Madt {
 		int         tabBarWidth             = 96;
 		int         tabBarHeight            = 48;
 		bool        tabBarShowLabels        = true;
+		bool        tabBarShowIconLabels    = true;
 		bool        tabBarShowTooltips      = true;
 		bool        tabBarUseScrollButtons  = true;
 		bool                   shortcutsEnabled         = true;

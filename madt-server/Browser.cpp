@@ -554,9 +554,9 @@ namespace Secretary::Madt::Gui {
 			return;
 		}
 
-		tabs->setTabText(page->index,
-		                 runtimeConfig.tabBarShowLabels ? QString::number(page->logicalPos + 1)
-		                                                : QString());
+		const bool showNumber = runtimeConfig.tabBarShowLabels &&
+		                        (runtimeConfig.tabBarShowIconLabels || page->icon.isNull());
+		tabs->setTabText(page->index, showNumber ? QString::number(page->logicalPos + 1) : QString());
 		tabs->setTabToolTip(page->index,
 		                    runtimeConfig.tabBarShowTooltips ? QString::fromStdString(page->url)
 		                                                     : QString());
@@ -574,6 +574,7 @@ namespace Secretary::Madt::Gui {
 		}
 
 		tabs->setTabIcon(page->index, page->icon);
+		applyPageLabel(page);
 		tabs->tabBar()->setTabTextColor(page->index, palette().color(QPalette::WindowText));
 	}
 
@@ -703,9 +704,18 @@ namespace Secretary::Madt::Gui {
 			return false;
 		}
 		for (const auto& entry : list) {
-			if (entry.second != page && entry.second->logicalPos == page->preferredPos) {
+			auto* occupant = entry.second;
+			if (occupant->logicalPos != page->preferredPos)
+				continue;
+			if (occupant->preferredPos != POS_ANY)
 				return false;
-			}
+
+			// A tab that accepted any position can move without being reloaded.
+			const auto available = freePositionsInRange(0, MAX_TABS - 1);
+			if (available.empty())
+				return false;
+			occupant->logicalPos = available.front();
+			break;
 		}
 		page->logicalPos = page->preferredPos;
 		return true;
@@ -945,6 +955,8 @@ namespace Secretary::Madt::Gui {
 							                    page->icon        = icon;
 							                    if (page->blinkVisible) {
 								                    applyPageIcon(page);
+							                    } else {
+								                    applyPageLabel(page);
 							                    }
 						                    }
 					                    });
