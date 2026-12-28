@@ -517,6 +517,7 @@ namespace Secretary::Madt {
 		loadTabBarDimension(document, "tabBarWidth", config.tabBarWidth);
 		loadTabBarDimension(document, "tabBarHeight", config.tabBarHeight);
 		loadOptionalBool(document, "tabBarShowLabels", config.tabBarShowLabels);
+		loadOptionalBool(document, "tabBarShowIconLabels", config.tabBarShowIconLabels);
 		loadOptionalBool(document, "tabBarShowTooltips", config.tabBarShowTooltips);
 		loadOptionalBool(document, "tabBarUseScrollButtons", config.tabBarUseScrollButtons);
 		loadOptionalBool(document, "shortcutsEnabled", config.shortcutsEnabled);

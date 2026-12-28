@@ -71,6 +71,7 @@ Currently supported keys:
 - `tabBarWidth`: tab width in pixels
 - `tabBarHeight`: tab height in pixels
 - `tabBarShowLabels`: show the numeric tab labels
+- `tabBarShowIconLabels`: retain numeric labels on tabs with a loaded icon (default `true`)
 - `tabBarShowTooltips`: show the tab URL as tooltip text
 - `tabBarUseScrollButtons`: enable or disable scroll buttons on the tab bar
 - `extraZonePlacement`: one of `top`, `bottom`, `free`
