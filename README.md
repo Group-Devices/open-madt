@@ -51,6 +51,9 @@ At runtime, the server optionally reads `madt-config.json` from its working
 directory.
 
 Currently supported keys:
+- `fullscreen` opens the display in fullscreen mode by default. Set it to
+  `false` to open a resizable window.
+- `windowTitle` sets the title displayed by the desktop window manager.
 - `tabMapPassword`: password used by `GetTabMap`
 - `controlPassword`: password used by `Stop` and `Restart`
 - `controlPsk`: optional PSK used for token-based `Stop` / `Restart` authorization
