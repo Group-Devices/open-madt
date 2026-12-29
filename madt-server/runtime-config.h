@@ -77,8 +77,8 @@ namespace Secretary::Madt {
 		std::string controlPsk;
 		int         controlNonceTtlSeconds   = 30;
 		std::string listenAddress           = "0.0.0.0";
-	bool        fullscreen              = true;
-	std::string windowTitle;
+		bool        fullscreen              = true;
+		std::string windowTitle;
 		bool        dnsSdEnabled            = true;
 		std::string dnsSdUniqueId;
 		std::string dnsSdRelease            = "unknown";
