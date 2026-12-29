@@ -248,17 +248,25 @@ namespace Secretary::Madt::Gui {
 
 		qRegisterMetaType<std::string>("std::string");
 		mainWindow = new QWidget();
+		if (!runtimeConfig.windowTitle.empty()) {
+			mainWindow->setWindowTitle(QString::fromStdString(runtimeConfig.windowTitle));
+		}
 		mainWindow->setObjectName(QStringLiteral("madtRootWindow"));
 		mainWindow->setStyleSheet(QStringLiteral("#madtRootWindow { background-color: #ffffff; }"));
 		mainLayout = new QVBoxLayout(mainWindow);
 		mainLayout->setContentsMargins(0, 0, 0, 0);
 		startupContent = createStartupContent(mainWindow);
 		mainLayout->addWidget(startupContent);
-		const QRect screenGeometry = currentScreenGeometry(mainWindow);
-		if (screenGeometry.isValid()) {
-			mainWindow->setGeometry(screenGeometry);
+		if (runtimeConfig.fullscreen) {
+			const QRect screenGeometry = currentScreenGeometry(mainWindow);
+			if (screenGeometry.isValid()) {
+				mainWindow->setGeometry(screenGeometry);
+			}
+			mainWindow->showFullScreen();
+		} else {
+			mainWindow->resize(900, 600);
+			mainWindow->show();
 		}
-		mainWindow->showFullScreen();
 		mainWindow->raise();
 		mainWindow->activateWindow();
 		app.processEvents();
@@ -283,9 +291,11 @@ namespace Secretary::Madt::Gui {
 				}
 				mainLayout->addWidget(browser);
 			}
-			const QRect browserGeometry = currentScreenGeometry(mainWindow);
-			if (browserGeometry.isValid()) {
-				browser->resize(browserGeometry.size());
+			if (runtimeConfig.fullscreen) {
+				const QRect browserGeometry = currentScreenGeometry(mainWindow);
+				if (browserGeometry.isValid()) {
+					browser->resize(browserGeometry.size());
+				}
 			}
 			browser->show();
 			browser->ApplySettings(runtimeConfig.settings);

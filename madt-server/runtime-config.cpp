@@ -477,6 +477,8 @@ namespace Secretary::Madt {
 		loadOptionalString(document, "controlPassword", config.controlPassword);
 		loadOptionalString(document, "controlPsk", config.controlPsk);
 		loadOptionalString(document, "listenAddress", config.listenAddress);
+		loadOptionalBool(document, "fullscreen", config.fullscreen);
+		loadOptionalString(document, "windowTitle", config.windowTitle);
 		loadOptionalInt(document,
 		                "controlNonceTtlSeconds",
 		                config.controlNonceTtlSeconds,
